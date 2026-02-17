@@ -39,6 +39,7 @@ dependencies = [
     { name = "anki" },
     { name = "aqt" },
     { name = "mypy" },
+    { name = "requests" },
 ]
 
 [package.metadata]
@@ -46,6 +47,7 @@ requires-dist = [
     { name = "anki", specifier = ">=25.9.2" },
     { name = "aqt", extras = ["qt6"], specifier = ">=25.9.2" },
     { name = "mypy", specifier = ">=1.19.1" },
+    { name = "requests", specifier = ">=2.32.5" },
 ]
 
 [[package]]

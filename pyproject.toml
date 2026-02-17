@@ -8,4 +8,5 @@ dependencies = [
     "anki>=25.9.2",
     "aqt[qt6]>=25.9.2",
     "mypy>=1.19.1",
+    "requests>=2.32.5",
 ]
