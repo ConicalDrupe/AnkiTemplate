@@ -6,18 +6,21 @@
 import sys
 from pathlib import Path
 
-from aqt import mw
+try:
+    from aqt import mw
 
-# Creating user_data directory - for caching data
-addon_dir = Path(__file__).parent
-data_dir = addon_dir / "user_data"
-data_dir.mkdir(exist_ok=True)
+    # Creating user_data directory - for caching data
+    addon_dir = Path(__file__).parent
+    data_dir = addon_dir / "user_data"
+    data_dir.mkdir(exist_ok=True)
 
-# Adding external python libraries to path
-sys.path.append(str(Path(__file__).parent / "external"))
+    # Adding external python libraries to path
+    sys.path.append(str(Path(__file__).parent / "external"))
 
-from .ui.component_card_count_display import menu_setup
-from .ui.component_textbox import setup
+    from .ui.component_card_count_display import menu_setup
+    from .ui.component_textbox import setup
 
-menu_setup()
-setup()
+    menu_setup()
+    setup()
+except ImportError:
+    pass  # Running outside of Anki (e.g. tests)

@@ -14,7 +14,20 @@ As you make progress in your feature, add your changes and commit a meaningful m
 
 Once your feature is complete. We can merge to main (via PR?).
 
+# Python Standards
+class file names should be snake_case.py, classes themselves are Titled case.
+method names are also snake_case().
 
+Ex. For persisting a collection of vocab or sentencens, we want to create a CollectionRepository
+thus we would create
+/domain/repository/collection_repository.py (defines the CollectionRepository abstract class)
+/domain/models/collection.py (defines the Collection class (a list of notes, with a header), treated as a business object)
+/domain/models/note.py (defines the Note class, a single record, treated as a business object)
+
+CollectionRepository class methods are in snake case. ex. save_all()
+
+/infrastructure/repository/csv_collection_repository.py (holds CsvCollectionRepository with concrete implementation)
+/infrastructure/repository/anki_collection_repository.py (holds AnkiCollectionRepository with concrete implementation)
 
 # Quick start
 Clone repository
