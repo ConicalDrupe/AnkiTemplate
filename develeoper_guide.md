@@ -36,6 +36,29 @@ uv add numpy
 uv remove numpy
 ```
 
-# Entry Point
-
 # Architecture
+
+__init__.py should act as a Anki framework bootstrap only!
+- Register Menus
+- Register Hooks
+- Initialize Services
+- Nothing Else
+
+addon/
+│
+├── __init__.py          # Entry point (Anki adapter)
+│
+├── ui/        # UI + hooks + menus (Anki-dependent)
+│   ├── menu.py
+│   └── reviewer_hooks.py
+│
+├── application/         # Services / Use cases (orchestrates logic)
+│   └── count_cards.py
+│
+├── domain/              # Pure business logic (Anki-independent)
+│   └── card_stats.py
+│
+├── infrastructure/      #  Specific Implementations of Business Logic access, persistence
+│   └── collection_repo.py
+│
+└── config.py            # Addon config loading
