@@ -6,8 +6,9 @@ from infrastructure.extras.opendb_categories import category_id_lookup
 
 
 class TriviaDeckGeneratorDialog(QDialog):
-    def __init__(self, parent=None):
+    def __init__(self, service, parent=None):
         super().__init__(parent or mw)
+        self.service = service
         self.setWindowTitle("Trivia Deck Generator")
         self.setMinimumWidth(420)
         self.setModal(True)
@@ -127,26 +128,27 @@ class TriviaDeckGeneratorDialog(QDialog):
         self.cancel_button.setObjectName("cancel_button")
 
     def on_submit(self):
+        from aqt.utils import showInfo, showCritical
         question_count = self.question_count_input.value()
         category = self.category_input.currentText()
-        custom_text = self.custom_text_input.text()
 
-        print("Question Count:", question_count)
-        print("Category:", category)
-        print("Custom Text:", custom_text)
-
-        self.accept()
+        try:
+            deck_name = self.service.fetch_and_save(question_count, category)
+            showInfo(f"Deck '{deck_name}' added to your collection.")
+            self.accept()
+        except Exception as e:
+            showCritical(f"Failed to generate deck:\n{e}")
 
     def on_cancel(self):
         self.reject()
 
 
-def open_trivia_deck_generator():
-    dialog = TriviaDeckGeneratorDialog(mw)
+def open_trivia_deck_generator(service):
+    dialog = TriviaDeckGeneratorDialog(service, mw)
     dialog.exec()
 
 
-def setup():
+def setup(service):
     action = QAction("Trivia Deck Generator", mw)
-    action.triggered.connect(open_trivia_deck_generator)
+    action.triggered.connect(lambda: open_trivia_deck_generator(service))
     mw.form.menuTools.addAction(action)
