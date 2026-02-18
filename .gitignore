@@ -1,1 +1,3 @@
 __pycache__/
+addon/external/**/__pycache__/
+addon/external/**/*.pyc
