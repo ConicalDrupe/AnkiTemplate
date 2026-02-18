@@ -18,9 +18,11 @@ try:
     sys.path.append(str(Path(__file__).parent / "external"))
 
     from .ui.component_card_count_display import menu_setup
-    from .ui.component_textbox import setup
+    from .ui.component_textbox import setup as textbox_setup
+    from .ui.component_trivia_deck_generator import setup as trivia_deck_generator_setup
 
     menu_setup()
-    setup()
+    textbox_setup()
+    trivia_deck_generator_setup()
 except ImportError:
     pass  # Running outside of Anki (e.g. tests)
